@@ -1,4 +1,3 @@
-
 name: Microservices CI
 
 on:
@@ -21,18 +20,16 @@ jobs:
           - "buyurtma xizmati"
 
     steps:
-      - name: Repository kodini yuklash
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Python o'rnatish
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
-      - name: Kerakli kutubxonalarni o'rnatish
+      - name: Install dependencies
         run: pip install -r requirements.txt
         working-directory: ${{ matrix.service }}
 
-      - name: Testlarni bajarish
+      - name: Run tests
         run: pytest -q
         working-directory: ${{ matrix.service }}
