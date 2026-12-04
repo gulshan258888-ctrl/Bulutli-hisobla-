@@ -1,0 +1,38 @@
+
+name: Microservices CI
+
+on:
+  push:
+    branches: [asosiy]
+  pull_request:
+    branches: [asosiy]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        service:
+          - "inventarizatsiya xizmati"
+          - "buyurtma xizmati"
+
+    steps:
+      - name: Repository kodini yuklash
+        uses: actions/checkout@v4
+
+      - name: Python o'rnatish
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Kerakli kutubxonalarni o'rnatish
+        run: pip install -r requirements.txt
+        working-directory: ${{ matrix.service }}
+
+      - name: Testlarni bajarish
+        run: pytest -q
+        working-directory: ${{ matrix.service }}
